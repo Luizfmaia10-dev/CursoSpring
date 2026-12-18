@@ -1,11 +1,14 @@
 package com.example.arquiteturaspring;
 import org.springframework.boot.Banner;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.ConfigurableEnvironment;
 
 @SpringBootApplication
+@EnableConfigurationProperties
 public class Application {
 
 	public static void main(String[] args) {
@@ -30,6 +33,14 @@ public class Application {
 		System.out.println("Nome da aplicação: " + value);
 		//dentro de enviroment conseguimos ler as propriedades do application.properties, como por exemplo o nome da aplicação, que é o spring.application.name
 		//o terminal nos da acesso a maioria desses dados então podemos pegar o nome da aplicação, a porta que está rodando, o profile que está rodando, porta,conexao,LOGS entre outros.
+
+		ExemploValue vaalue =  context.getBean(ExemploValue.class);
+		vaalue.imprimirVariavel();
+
+		AppProperties properties= context.getBean(AppProperties.class);
+		System.out.println(properties.getValor1());
+
+
 	}
 
 }

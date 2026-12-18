@@ -4,9 +4,12 @@ import com.example.arquiteturaspring.todos.TodoEntity;
 import com.example.arquiteturaspring.todos.TodoRepository;
 import com.example.arquiteturaspring.todos.TodoValidator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-
+@Lazy
 @Component
+@Scope("singleton")
 public class BeanGerenciado {
     //Bean=estancia denrto de containers gerenciada pelo spring
     @Autowired
@@ -27,5 +30,4 @@ public class BeanGerenciado {
     public void setValidator(TodoValidator validator){
         this.validator = validator;
     }
-
 }
